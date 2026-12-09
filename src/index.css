@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --masjid-bg: #ffffff;
+  --masjid-surface: #f8fbf9;
+  --masjid-soft: #e9f7ef;
+  --masjid-green: #087a50;
+  --masjid-deep: #075b42;
+  --masjid-dark: #064e3b;
+  --masjid-text: #172b24;
+  --masjid-muted: #6b7c72;
+  --masjid-border: #e5ede8;
+  --masjid-gold: #c6a45c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--masjid-bg);
+    color: var(--masjid-text);
+    font-family: 'Noto Sans Ethiopic', 'Manrope', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  }
+
+  html[lang="en"] body {
+    font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  html[lang="ar"] body {
+    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  }
+
+  html[lang="am"] body {
+    font-family: 'Noto Sans Ethiopic', 'Manrope', system-ui, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.font-quran {
+  font-family: 'Amiri', 'IBM Plex Sans Arabic', serif;
+  line-height: 2;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.islamic-lattice-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23087a50' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

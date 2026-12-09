@@ -1,0 +1,1321 @@
+# MASTER WEBSITE DEVELOPMENT PROMPT
+## IBRAHIM MASJID — ISLAMIC CENTER, QUR'AN EDUCATION & MANAGEMENT SYSTEM
+
+Act as a senior full-stack software engineer, professional UI/UX designer, database architect, security engineer, and product designer.
+
+Your task is to design and build a complete, modern, beautiful, responsive, bilingual/trilingual-ready Islamic masjid website and Qur'an education management system for **Ibrahim Masjid**.
+
+The website must be professional, trustworthy, welcoming, and exceptionally easy to understand.
+
+**THE MOST IMPORTANT REQUIREMENT: SIMPLICITY.**
+
+Do not make the website complicated. Do not overload users with unnecessary buttons, menus, pages, technical words, or confusing features.
+
+A person with very little computer experience must be able to understand how to use it. Every page must have a clear purpose. Every button must have an obvious function. The system should feel simple on the outside while being powerful, secure, and well organized behind the scenes.
+
+Build a real, connected, functional application—not just a static design or a collection of demonstration pages.
+
+---
+
+# 1. THE MAIN PURPOSE
+
+Ibrahim Masjid needs one connected website with two main areas:
+
+**A. Public Website**
+- Introduces Ibrahim Masjid to the public.
+- Explains the importance of the masjid and Qur'an education.
+- Shows programs and activities.
+- Displays approved masjid bank account and contribution information.
+- Allows visitors to submit suggestions, ideas, and feedback.
+- Provides contact information.
+
+**B. Private Management and Learning System**
+- Secure login for Admin, Ustaz, Family, and Student.
+- Manages students, teachers, families, classes, attendance, Qur'an lessons, grades, and reports.
+- Allows families and students to view their own learning information.
+- Allows Admin to manage the entire institution.
+- Connects all users and information through one shared database with strict permissions.
+
+The public website and private management system must be part of the same application.
+
+# 2. DESIGN AND VISUAL IDENTITY
+
+Create a premium, modern Islamic website.
+
+## Main colors
+
+Use a clean white and Islamic green design:
+
+- Primary background: #FFFFFF
+- Main Islamic green: #087A50
+- Deep green: #075B42
+- Dark green: #064E3B
+- Soft green: #E9F7EF
+- Light background: #F8FBF9
+- Main text: #172B24
+- Secondary text: #6B7C72
+- Borders: #E5EDE8
+- Subtle gold accent: #C6A45C
+
+Use gold sparingly for special Islamic details, achievements, and important highlights.
+
+The design should communicate:
+- Peace
+- Trust
+- Knowledge
+- Islamic identity
+- Cleanliness
+- Professionalism
+- Simplicity
+
+Use elegant Islamic geometric patterns very subtly. Do not overcrowd pages with decorative elements.
+
+Use attractive mosque photography, Qur'an imagery, and suitable Islamic visual elements.
+
+Do not use random or misleading images as if they represent the actual Ibrahim Masjid building.
+
+# 3. LANGUAGE SYSTEM — THREE LANGUAGES
+
+The website must support three languages from the beginning:
+
+1. **Amharic (አማርኛ) — DEFAULT LANGUAGE**
+2. English
+3. Arabic (العربية)
+
+Amharic must be the default language when someone first visits the website.
+
+Add a clear language selector in the public website and private dashboards.
+
+Users must be able to change the language easily.
+
+Important requirements:
+
+- Translate all menus, buttons, headings, messages, forms, notifications, reports, and system instructions.
+- Do not translate only the homepage. The entire application must support all three languages.
+- Arabic must use proper right-to-left (RTL) layout.
+- Amharic and English must use left-to-right (LTR) layout.
+- Automatically adjust text alignment, navigation, icons, and page direction.
+- Use suitable fonts:
+  - Amharic: Noto Sans Ethiopic.
+  - English: Inter or Manrope.
+  - Arabic: Noto Sans Arabic or IBM Plex Sans Arabic.
+- Use a suitable, verified Qur'an Arabic font for Qur'anic text.
+- Store the user's language preference in their account.
+- Allow users to change language without losing their current page or information.
+
+Do not mix languages unnecessarily on the same screen.
+
+# 4. PUBLIC WEBSITE
+
+The public website must be accessible without signing in.
+
+Create a simple, beautiful navigation bar containing:
+
+- Home
+- About the Masjid
+- Qur'an Education
+- Programs
+- Support the Masjid
+- Suggestions
+- Contact
+- Language selector
+- Login
+
+## 4.1 Homepage
+
+Create a beautiful hero section with:
+
+Main heading:
+
+"Guiding Hearts Through the Light of the Qur'an."
+
+Include:
+- A welcoming Islamic visual.
+- A short description of Ibrahim Masjid.
+- A button to learn about the masjid.
+- A button to explore Qur'an education.
+- A clear login option.
+
+The description must be editable by Admin.
+
+Do not invent the masjid's address, history, statistics, achievements, or contact details. Use editable placeholders until verified information is provided.
+
+## 4.2 About the Masjid
+
+Create a page explaining:
+- About Ibrahim Masjid.
+- Its purpose and mission.
+- Its vision.
+- Its role in the community.
+- Its commitment to Qur'an education.
+- Its educational and community activities.
+
+All information must be editable by Admin.
+
+## 4.3 Qur'an Education
+
+Explain the importance of learning and understanding the Qur'an.
+
+Include information about:
+- Qur'an memorization.
+- Correct recitation.
+- Tajweed.
+- Revision and memorization maintenance.
+- Islamic manners.
+- Consistent learning and student development.
+
+Use simple, respectful, educational language.
+
+## 4.4 Programs
+
+Display the available educational programs:
+
+- Hifz — Qur'an memorization.
+- Tilawah — Qur'an recitation.
+- Muraja'ah — revision of memorized portions.
+- Tajweed — correct Qur'an pronunciation and recitation rules.
+- Islamic manners and character development.
+
+Each program should have a simple description.
+
+Admin must be able to add, edit, publish, or hide programs.
+
+## 4.5 Contact
+
+Provide a contact page with editable fields for:
+- Masjid phone number.
+- Email address.
+- Physical address.
+- Other contact information.
+- Optional social media links.
+
+Only display verified information.
+
+## 4.6 Public Suggestions and Feedback
+
+Create a simple public suggestion form.
+
+Anyone must be able to submit an idea without creating an account.
+
+Form fields:
+- Name (optional).
+- Contact information (optional).
+- Suggestion or idea.
+- Category, if useful.
+
+Categories may include:
+- Education.
+- Masjid activities.
+- Website improvement.
+- Community ideas.
+- Other.
+
+After submission, show a clear confirmation message.
+
+Admin must have a private Suggestions section where they can:
+- View suggestions.
+- Read submitted ideas.
+- Mark them as New, Reviewed, In Progress, or Addressed.
+- Add private administrative notes.
+- Archive suggestions.
+
+Public visitors must never see private administrative notes or other people's submissions.
+
+Include spam protection and basic rate limiting.
+
+# 5. MASJID FINANCE AND BANK ACCOUNTS
+
+Create a simple and organized finance section for the Admin.
+
+This is important because Ibrahim Masjid may receive contributions from members of the public.
+
+## 5.1 Admin Finance Management
+
+Admin must be able to:
+- Add bank accounts.
+- Edit bank account information.
+- Activate or deactivate an account.
+- Choose which accounts are displayed publicly.
+- Add a short description or contribution purpose.
+- Organize accounts clearly.
+
+Bank account fields:
+- Account holder name.
+- Bank name.
+- Account number.
+- Currency.
+- Optional branch information.
+- Contribution purpose.
+- Public visibility status.
+
+Only approved and active bank accounts should appear on the public Support the Masjid page.
+
+## 5.2 Public Support Page
+
+Visitors can:
+- View available bank accounts.
+- See the account holder and bank name.
+- Copy account numbers easily.
+- Read contribution instructions.
+- Understand how to support Ibrahim Masjid.
+
+Do not require visitors to sign in just to view contribution information.
+
+## 5.3 Contribution Records
+
+If contribution tracking is enabled, Admin can record:
+- Contribution amount.
+- Currency.
+- Date received.
+- Contribution purpose.
+- Payment method.
+- Reference or receipt number, if available.
+- Notes.
+
+The system must distinguish between:
+- A contribution someone says they sent.
+- A contribution that has actually been verified and recorded as received.
+
+Never automatically claim that a contribution was received simply because a visitor submitted a form.
+
+Do not expose private financial records, donor information, or internal finance reports to public visitors.
+
+Use appropriate permissions and an audit history for financial changes.
+
+This is a basic masjid finance and contribution management feature, not a complicated banking platform. Do not add unnecessary accounting complexity.
+
+# 6. LOGIN AND USER ROLES
+
+Create one secure login system connected to one database.
+
+The application must support four access types:
+
+1. Admin.
+2. Ustaz.
+3. Family.
+4. Student.
+
+Each role must have its own dashboard and permissions.
+
+Do not create separate disconnected applications.
+
+## 6.1 Login Page
+
+Create a clean login page with:
+- Ibrahim Masjid logo.
+- Welcome heading.
+- Username or email field, as appropriate.
+- Password field.
+- Show/hide password option.
+- Forgot password.
+- Login button.
+- Language selector.
+
+Users should be directed automatically to their correct dashboard after successful authentication.
+
+Do not let users choose a role and gain access simply by selecting it. The actual role must come from the authenticated account stored securely in the database.
+
+Admin accounts must be created through secure initial setup or another authorized administrative process. Never allow public visitors to register themselves as Admin.
+
+Admin creates Ustaz and Family accounts.
+
+Student accounts may be created or activated by Admin through the student registration process.
+
+## 6.2 Account Security
+
+Use real authentication.
+
+Requirements:
+- Secure password hashing through a trusted authentication provider.
+- Password reset.
+- Session management.
+- Protected routes.
+- Server-side role authorization.
+- Database-level access restrictions.
+- Secure account activation and deactivation.
+- Protection against unauthorized access.
+
+A student code is an identifier, not a password. Do not treat a publicly known student code as sufficient authentication.
+
+If student codes are used, combine them with secure login credentials or a properly verified account activation process.
+
+# 7. ADMIN DASHBOARD
+
+Admin has the highest authorized level of access.
+
+However, keep the dashboard extremely simple.
+
+Use these main menu items:
+
+1. Dashboard.
+2. People.
+3. Classes.
+4. Reports.
+5. Masjid Finance.
+6. Suggestions.
+7. Website Content.
+8. Settings.
+
+Avoid displaying too many separate menus. Put related actions inside their appropriate sections.
+
+## 7.1 Admin Dashboard
+
+Show useful summary cards:
+- Total students.
+- Total Ustaz.
+- Total families.
+- Active classes.
+- Attendance overview.
+- Recent educational activities.
+- New suggestions.
+- Important notifications.
+
+Use clear charts only when they genuinely help.
+
+Do not overwhelm the dashboard with unnecessary statistics.
+
+## 7.2 People Management
+
+Create one organized People section with separate tabs or filters for:
+
+- Students.
+- Ustaz.
+- Families.
+
+Admin can:
+- Create Ustaz accounts.
+- Create Family accounts.
+- Register students.
+- Edit user information.
+- Activate or deactivate accounts.
+- Reset access through a secure process.
+- Connect students to their parents or guardians.
+- Assign students to Ustaz.
+- View account details.
+
+Support multiple Ustaz from the beginning, even if Ibrahim Masjid initially has only one teacher.
+
+Support families with multiple children.
+
+## 7.3 Student Registration
+
+Student information may include:
+- Student full name.
+- Student code.
+- Date of birth, if needed.
+- Gender, if required by institutional policy.
+- Family or guardian.
+- Assigned Ustaz.
+- Class.
+- Enrollment date.
+- Account status.
+
+Only collect information that the masjid genuinely needs.
+
+Admin must be able to:
+- Add students.
+- Edit student details.
+- Assign families.
+- Assign Ustaz.
+- Change classes.
+- Deactivate students without deleting their historical educational records.
+
+## 7.4 Ustaz Account Management
+
+Admin can:
+- Create teacher accounts.
+- Edit teacher details.
+- Activate and deactivate teacher accounts.
+- Assign classes and students.
+- View teacher activity and assigned students.
+
+Every teacher must see only the students assigned to them.
+
+## 7.5 Family Account Management
+
+Admin can:
+- Create family accounts.
+- Register parents or guardians.
+- Connect multiple children to one family account.
+- Update family information.
+- Activate or deactivate accounts.
+
+Family accounts must only access information about their own linked children.
+
+## 7.6 Class Management
+
+Admin can:
+- Create classes.
+- Edit class names.
+- Assign Ustaz.
+- Add and remove students.
+- View class lists.
+- Manage active classes.
+
+The system must support different classes and multiple teachers.
+
+## 7.7 Website Content Management
+
+Admin should be able to update:
+- Homepage description.
+- About the Masjid content.
+- Mission and vision.
+- Qur'an education information.
+- Programs.
+- Contact details.
+- Public announcements.
+- Public bank account visibility.
+
+Admin should not need programming knowledge to update ordinary website content.
+
+# 8. USTAZ DASHBOARD
+
+The Ustaz dashboard should focus on teaching.
+
+Keep the main menu simple:
+
+1. Dashboard.
+2. My Students.
+3. Attendance.
+4. Qur'an Lessons.
+5. Grades and Progress.
+6. Messages.
+7. Reports.
+8. Profile.
+
+## 8.1 Ustaz Dashboard
+
+Show:
+- Assigned students.
+- Today's classes.
+- Attendance summary.
+- Recent lessons.
+- Assessments awaiting approval.
+- Important messages.
+
+## 8.2 My Students
+
+Ustaz can:
+- View assigned students.
+- Search students.
+- Open an individual student profile.
+- View that student's learning history.
+- Record progress and educational feedback.
+
+Ustaz must not access another teacher's students unless Admin explicitly assigns them.
+
+## 8.3 Attendance
+
+Create a simple attendance system.
+
+Attendance options:
+- Present.
+- Absent.
+- Late.
+- Excused.
+
+Allow:
+- Individual attendance.
+- Quick class attendance.
+- Editing attendance with proper authorization.
+- Attendance history.
+
+Prevent duplicate attendance records for the same student and session.
+
+Attendance reports:
+- Daily.
+- Weekly.
+- Monthly.
+- Yearly.
+
+## 8.4 Qur'an Lesson Records
+
+Ustaz can record lessons with:
+
+- Student.
+- Date.
+- Surah.
+- Starting ayah.
+- Ending ayah.
+- Lesson type.
+- Grade or evaluation.
+- Teacher comments.
+- Tajweed observations.
+- Revision status.
+- Next learning target.
+
+Lesson types:
+- New memorization (Hifz).
+- Revision (Muraja'ah).
+- Reading (Tilawah).
+
+Include all 114 Surahs with correct Surah names and verified ayah counts.
+
+Validate ayah numbers. Do not allow invalid ranges.
+
+Support lessons involving multiple Surahs where necessary.
+
+Clearly distinguish a lesson record from confirmed memorization progress. A student should not automatically receive a memorization completion milestone simply because a lesson was recorded.
+
+## 8.5 Grades and Assessments
+
+Use these grade options:
+
+A+, A, A-, B+, B, B-, C+, C, C-, D, F.
+
+Assessment categories:
+- Memorization.
+- Tajweed.
+- Pronunciation.
+- Revision.
+- Fluency.
+
+Support:
+- Daily assessments.
+- Weekly assessments.
+- Monthly assessments.
+- Semester assessments.
+
+The system should calculate overall grades automatically using configurable weights.
+
+However:
+
+**Automatic calculation must not mean automatic final approval.**
+
+The Ustaz must review and approve the final grade before it becomes an official result visible to the Family or Student.
+
+Missing assessments must not automatically count as zero.
+
+Maintain a record of grade changes and approvals.
+
+## 8.6 Student Learning Levels
+
+Use these levels:
+- Beginner.
+- Elementary.
+- Intermediate.
+- Advanced.
+- Excellent.
+
+The system can suggest a level based on validated academic information.
+
+The Ustaz must review and approve the level.
+
+Families and students can see their own approved level.
+
+Do not create public student rankings or expose other students' individual academic results.
+
+## 8.7 Messages
+
+Allow Ustaz to:
+- Send private messages to a student's linked Family.
+- Send relevant messages to assigned students, if student messaging is enabled.
+- Send class announcements.
+- View message history.
+
+Protect all private conversations.
+
+## 8.8 Student History
+
+Each student profile should contain an organized educational history:
+- Attendance.
+- Qur'an lessons.
+- Grades.
+- Teacher feedback.
+- Approved level changes.
+- Achievements.
+- Reports.
+
+Keep the information easy to read.
+
+# 9. FAMILY DASHBOARD
+
+Family accounts are for parents and guardians.
+
+The main menu should be:
+
+1. Dashboard.
+2. My Children.
+3. Attendance.
+4. Qur'an Progress.
+5. Messages.
+6. Reports.
+7. Profile.
+
+## 9.1 Multiple Children
+
+One Family account can have multiple children.
+
+Provide a simple child selector.
+
+When the parent selects a child, all displayed information must relate only to that child.
+
+## 9.2 Family Dashboard
+
+Show:
+- Linked children.
+- Recent attendance.
+- Latest Qur'an lessons.
+- Approved grades.
+- Current learning level.
+- Recent teacher feedback.
+- Important messages.
+
+## 9.3 Attendance
+
+Parents can view their children's:
+- Daily attendance.
+- Weekly attendance.
+- Monthly attendance.
+- Yearly attendance.
+
+Allow filtering by date.
+
+Keep historical views within a sensible range, such as the most recent 12 months, with official reports available for older periods where authorized.
+
+## 9.4 Qur'an Progress
+
+Parents can see:
+- Surahs studied.
+- Ayahs covered.
+- Memorization progress.
+- Revision progress.
+- Reading progress.
+- Approved learning level.
+- Teacher comments.
+
+Show progress with simple visual indicators.
+
+Do not display private records belonging to other students.
+
+## 9.5 Grades
+
+Parents can view approved grades and assessments.
+
+Clearly distinguish:
+- Approved grades.
+- Pending teacher review.
+
+Do not expose unapproved internal assessments as final results.
+
+## 9.6 Class Average
+
+Parents may see:
+- Their own child's academic performance.
+- The relevant class average, if the institution chooses to enable it.
+
+Never reveal individual results, names, or private information about other children.
+
+Do not create public rankings.
+
+## 9.7 Semester Reports
+
+Allow parents to view and download their children's official semester reports.
+
+Reports can contain:
+- Attendance summary.
+- Qur'an learning summary.
+- Approved grades.
+- Teacher evaluation.
+- Current learning level.
+- Achievements.
+- Suggestions for improvement.
+
+Generate professional PDF reports with Ibrahim Masjid branding.
+
+## 9.8 Messages
+
+Parents can:
+- Receive teacher messages.
+- Read announcements.
+- Reply where messaging permissions allow.
+- View previous conversations.
+
+# 10. STUDENT DASHBOARD
+
+Student access should be optional and manageable by Admin.
+
+If a student has an account, provide a very simple dashboard.
+
+Main sections:
+- My Progress.
+- My Lessons.
+- My Attendance.
+- My Grades.
+- My Achievements.
+- Messages, if enabled.
+- Profile.
+
+Students must only see their own information.
+
+They must not:
+- View another student's information.
+- Change official grades.
+- Edit attendance records.
+- Change their teacher assignment.
+- Access Admin or Ustaz management functions.
+
+The student interface should use simple words, clear icons, and encouraging educational language.
+
+# 11. REPORTS AND ACADEMIC HISTORY
+
+Create a unified reporting system.
+
+Support:
+- Daily reports.
+- Weekly reports.
+- Monthly reports.
+- Yearly reports.
+- Semester reports.
+
+Reports should include relevant information about:
+- Attendance.
+- Qur'an lessons.
+- Memorization progress.
+- Revision.
+- Grades.
+- Approved learning levels.
+- Teacher feedback.
+- Achievements.
+
+Admin can view institutional reports.
+
+Ustaz can view reports for assigned students and classes.
+
+Family can view reports for linked children.
+
+Students can view their own permitted reports.
+
+Generate downloadable PDFs with:
+- Ibrahim Masjid branding.
+- Student name.
+- Reporting period.
+- Attendance summary.
+- Academic results.
+- Teacher comments.
+- Approval information.
+
+Enforce permissions when generating and downloading PDFs, not only when displaying the report page.
+
+# 12. ACHIEVEMENTS AND CERTIFICATES
+
+Include a simple achievement system.
+
+Possible achievements:
+- Surah completion.
+- Juz completion.
+- Memorization milestones.
+- Attendance milestones.
+- Tajweed improvement.
+- Other approved learning milestones.
+
+Achievements must be based on verified educational progress.
+
+Teacher approval should be required before official awards or certificates are issued.
+
+Allow Admin to review certificate templates and settings.
+
+Do not issue false or unverified certificates automatically.
+
+# 13. NOTIFICATIONS
+
+Create simple in-app notifications.
+
+Examples:
+- Student marked absent.
+- New Qur'an lesson recorded.
+- New grade approved.
+- New teacher message.
+- New announcement.
+- Semester report published.
+- Account-related updates.
+
+Users should only receive notifications relevant to their role and permitted information.
+
+Include:
+- Read/unread status.
+- Clear notification messages.
+- A simple notification list.
+
+Email or SMS notifications may be added later as optional integrations. Do not make the first version dependent on paid external messaging services.
+
+# 14. DATABASE AND SYSTEM CONNECTIONS
+
+This is one of the most important technical requirements.
+
+All parts of the application must use one properly designed database.
+
+Do not build separate disconnected systems for Admin, Ustaz, Family, Student, public content, suggestions, or finance.
+
+The application must automatically share authorized information between the relevant sections.
+
+Example workflow:
+
+1. Admin creates a student.
+2. Admin connects that student to a Family.
+3. Admin assigns that student to a Ustaz and class.
+4. Ustaz records attendance and Qur'an lessons.
+5. The database saves the information.
+6. Family sees the updated information for their own child.
+7. Student sees their own information if they have an account.
+8. Admin can review the institution's authorized reports.
+
+No manual copying between dashboards should be necessary.
+
+## Suggested database structure
+
+Use a normalized and maintainable database.
+
+Possible tables:
+
+- users
+- profiles
+- roles
+- students
+- families
+- family_students
+- teachers
+- teacher_students
+- classes
+- class_students
+- attendance_sessions
+- attendance_records
+- quran_surahs
+- quran_lessons
+- memorization_progress
+- grade_categories
+- grade_scales
+- assessments
+- grades
+- semesters
+- semester_results
+- student_levels
+- messages
+- announcements
+- notifications
+- achievements
+- certificates
+- public_suggestions
+- bank_accounts
+- contributions
+- website_content
+- settings
+- audit_logs
+
+Adapt this structure when necessary, but preserve the relationships and security requirements.
+
+Support multiple Ustaz from the beginning.
+
+Every academic record must be connected to the relevant student and authorized teacher.
+
+Use appropriate database relationships, indexes, validation, and constraints.
+
+# 15. SECURITY AND PRIVACY — EXTREMELY IMPORTANT
+
+The privacy of students, families, and teachers is essential.
+
+Apply role-based access control.
+
+Use database-level access policies, such as PostgreSQL Row Level Security (RLS), where supported.
+
+Required access rules:
+
+**Admin**
+- Can access all institutional information permitted by the system's administrative policies.
+
+**Ustaz**
+- Can access only assigned students and the educational records needed for teaching.
+- Cannot change system-wide settings or access unrelated teachers' private records.
+
+**Family**
+- Can access only their own account and linked children.
+- Cannot access another family's children or records.
+
+**Student**
+- Can access only their own account and personal learning information.
+
+**Public visitor**
+- Can access only published public content, approved bank account details, and public forms.
+
+Security must be enforced on the server and database, not merely by hiding frontend buttons.
+
+Also implement:
+- Secure authentication.
+- Secure password reset.
+- Authorization checks on all protected operations.
+- Audit logs for important administrative changes.
+- Audit logs for financial changes.
+- Safe account deactivation.
+- Database backups.
+- Input validation.
+- Protection against common web attacks.
+- Secure file uploads and report downloads.
+- Rate limiting for public forms and login attempts.
+- Protection against unauthorized record enumeration.
+
+Do not permanently delete important educational history when deactivating an account.
+
+Never expose passwords, secret keys, or private records in frontend code.
+
+# 16. SIMPLE USER EXPERIENCE — HIGHEST PRIORITY
+
+This section overrides unnecessary design or feature complexity.
+
+The website must be easy for everyone.
+
+Follow these rules:
+
+1. Every page must have one clear purpose.
+2. Use familiar words instead of technical language.
+3. Use simple icons with text labels.
+4. Avoid too many menus.
+5. Avoid unnecessary buttons.
+6. Display only information relevant to the current user.
+7. Group related functions together.
+8. Use clear forms with as few fields as reasonably possible.
+9. Provide helpful explanations when a field is not obvious.
+10. Use confirmation messages after successful actions.
+11. Show understandable error messages.
+12. Make important actions easy to find.
+13. Use consistent layouts throughout the application.
+14. Do not show advanced settings unless they are needed.
+15. Make the mobile experience just as understandable as the desktop experience.
+
+Examples of clear actions:
+- Add Student.
+- Add Ustaz.
+- Add Family.
+- Take Attendance.
+- Record Qur'an Lesson.
+- View Progress.
+- Send Message.
+- Download Report.
+- Add Bank Account.
+- Review Suggestion.
+
+Do not use complicated terminology where a simple phrase works.
+
+Use progressive disclosure: show the important information first and place less frequently used options inside appropriate sections.
+
+# 17. RESPONSIVE DESIGN
+
+The complete application must work properly on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+Requirements:
+- Responsive navigation.
+- Mobile-friendly dashboards.
+- Cards that adapt to screen size.
+- Readable fonts.
+- Proper Arabic RTL support.
+- No horizontal overflow.
+- Touch-friendly buttons.
+- Minimum comfortable touch target of approximately 44px.
+- Simple mobile navigation.
+
+Suggested typography:
+- Public hero heading: approximately 52–64px on large desktop screens.
+- Section headings: 32–40px.
+- Dashboard headings: 28–32px.
+- Card titles: 18–22px.
+- Body text: 15–17px.
+- Labels: 13–14px.
+- Metadata: 12–13px.
+
+Scale typography appropriately for tablets and phones.
+
+# 18. ANIMATIONS AND INTERACTIONS
+
+Use subtle, smooth animations.
+
+Possible effects:
+- Gentle page transitions.
+- Fade and slide-in effects.
+- Animated dashboard statistics.
+- Smooth progress indicators.
+- Subtle hover effects.
+- Dropdown transitions.
+- Loading skeletons.
+- Notification transitions.
+
+Use Framer Motion or an equivalent animation library.
+
+Do not overuse animations.
+
+The website should remain fast and accessible.
+
+Respect reduced-motion accessibility preferences.
+
+# 19. RECOMMENDED TECHNOLOGY
+
+Use a reliable modern technology stack.
+
+Recommended:
+
+Frontend:
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Reusable UI components.
+- Framer Motion.
+
+Backend and database:
+- Supabase.
+- Supabase Authentication.
+- PostgreSQL.
+- Row Level Security.
+- Secure server-side operations.
+
+Charts:
+- Recharts, only where useful.
+
+Forms:
+- React Hook Form.
+- Zod validation.
+
+Deployment:
+- Vercel or a suitable production hosting platform.
+
+PDF reports:
+- A reliable PDF generation library.
+
+Use environment variables for secrets and service credentials.
+
+Use reusable components, organized project structure, clean code, and maintainable architecture.
+
+If a different stack is necessary, explain why and maintain all functional, security, and simplicity requirements.
+
+# 20. DEVELOPER INFORMATION AND WEBSITE CREDIT
+
+Include a small, professional developer credit in the website footer.
+
+Also create a simple "About the Developer" section or page.
+
+Display:
+
+**Developer: Hamza Maqsood**
+
+**Role: Website Developer**
+
+Suggested wording:
+
+"Designed and developed by Hamza Maqsood."
+
+"For website development inquiries or technical assistance, contact the developer."
+
+**Developer Contact Number: 0986428693**
+
+Make the phone number clickable on supported mobile devices using a telephone link.
+
+The developer information must be separate from Ibrahim Masjid's official contact information.
+
+Do not present the developer as the masjid's official representative unless explicitly authorized.
+
+Allow Admin to show or hide the developer credit if required.
+
+Do not invent developer email addresses, social media accounts, or other personal information.
+
+# 21. PUBLIC AND PRIVATE PAGE ORGANIZATION
+
+Suggested public pages:
+
+- /
+- /about
+- /quran-education
+- /programs
+- /support
+- /suggestions
+- /contact
+- /developer
+
+Suggested private areas:
+
+Admin:
+- /admin/dashboard
+- /admin/people
+- /admin/classes
+- /admin/reports
+- /admin/finance
+- /admin/suggestions
+- /admin/website
+- /admin/settings
+
+Ustaz:
+- /ustaz/dashboard
+- /ustaz/students
+- /ustaz/attendance
+- /ustaz/lessons
+- /ustaz/grades
+- /ustaz/messages
+- /ustaz/reports
+- /ustaz/profile
+
+Family:
+- /family/dashboard
+- /family/children
+- /family/attendance
+- /family/progress
+- /family/messages
+- /family/reports
+- /family/profile
+
+Student:
+- /student/dashboard
+- /student/progress
+- /student/lessons
+- /student/attendance
+- /student/grades
+- /student/achievements
+- /student/profile
+
+These are suggested route structures. Keep the visible navigation simpler by grouping related pages.
+
+All private routes must be protected.
+
+# 22. TESTING AND QUALITY CONTROL
+
+Before considering the project complete, test the entire application.
+
+Test these workflows:
+
+**Public website**
+- Visitor can view all published pages.
+- Visitor can change languages.
+- Visitor can view approved bank account details.
+- Visitor can submit a suggestion.
+
+**Admin**
+- Admin can log in.
+- Admin can create Ustaz accounts.
+- Admin can create Family accounts.
+- Admin can register students.
+- Admin can connect families, students, classes, and teachers.
+- Admin can manage finance and suggestions.
+- Admin can update public website content.
+
+**Ustaz**
+- Ustaz can access assigned students.
+- Ustaz can record attendance.
+- Ustaz can create Qur'an lessons.
+- Ustaz can enter and approve grades.
+- Ustaz can communicate with relevant families.
+
+**Family**
+- Family can log in.
+- Family can view multiple linked children.
+- Family can see only their own children's records.
+- Family can view reports and messages.
+
+**Student**
+- Student can log in if an account exists.
+- Student can see only their own information.
+- Student cannot change official academic records.
+
+**Security**
+- Try accessing another user's records.
+- Try changing protected URLs.
+- Try accessing unauthorized API operations.
+- Verify that database permissions prevent unauthorized access.
+- Verify that private files and reports cannot be downloaded by unauthorized users.
+
+**Language**
+- Test Amharic as the default.
+- Test English.
+- Test Arabic and right-to-left layouts.
+- Ensure no important untranslated text remains.
+
+**Responsive design**
+- Test desktop.
+- Test tablet.
+- Test mobile.
+
+Fix errors before declaring the application complete.
+
+# 23. IMPLEMENTATION APPROACH
+
+Build the application in organized stages while maintaining one connected architecture.
+
+Stage 1:
+- Project setup.
+- Visual identity.
+- Public website.
+- Three-language foundation.
+- Secure authentication.
+
+Stage 2:
+- Database.
+- Role permissions.
+- Admin dashboard.
+- People and class management.
+
+Stage 3:
+- Ustaz dashboard.
+- Attendance.
+- Qur'an lessons.
+- Grades and student progress.
+
+Stage 4:
+- Family dashboard.
+- Student dashboard.
+- Messages.
+- Reports.
+
+Stage 5:
+- Masjid finance.
+- Bank account management.
+- Public suggestions.
+- Website content management.
+- Developer information.
+
+Stage 6:
+- Notifications.
+- Achievements.
+- Certificates.
+- Security testing.
+- Responsive testing.
+- Final polish.
+
+Do not create fake functionality or pretend that an integration is complete when it is not.
+
+If an external service requires credentials or configuration, clearly identify what must be connected.
+
+Use realistic sample data only for development and clearly distinguish it from actual masjid records.
+
+# 24. FINAL DESIGN AND DEVELOPMENT INSTRUCTION
+
+Build Ibrahim Masjid as one complete, beautifully designed, extremely simple, secure, bilingual/trilingual, fully connected Islamic masjid and Qur'an education platform.
+
+The public website must welcome everyone.
+
+The Admin must be able to manage the institution.
+
+The Ustaz must be able to teach and manage assigned students.
+
+The Family must be able to follow their own children's education.
+
+The Student must be able to follow their own learning progress.
+
+The public must be able to view approved masjid information, see contribution details, and submit suggestions.
+
+All information must be connected through one secure database.
+
+Amharic must be the default language, with English and Arabic available.
+
+Every user must only access information and functions authorized for their account.
+
+**THE FINAL AND MOST IMPORTANT RULE:**
+
+Do not sacrifice simplicity to add more features.
+
+Do not make the website look complicated just because it has many functions.
+
+Keep the interface clean, organized, beautiful, and understandable.
+
+A person who has never used a website like this should be able to learn it quickly.
+
+Make Ibrahim Masjid a website that is easy to visit, easy to understand, easy to manage, and trustworthy for the entire community.

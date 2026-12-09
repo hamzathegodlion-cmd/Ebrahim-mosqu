@@ -1,0 +1,465 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account with server-enforced role and language preference.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "ustaz", "family", "student", "guest"] },
+        "isActive": { "type": "boolean" },
+        "preferredLang": { "type": "string", "enum": ["am", "en", "ar"] },
+        "linkedEntityId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "isActive", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "EmailDirectoryEntry": {
+      "title": "EmailDirectoryEntry",
+      "description": "Admin-managed role assignment keyed by normalized email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "ustaz", "family", "student"] },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "entityId", "displayName", "isActive", "updatedAt"]
+    },
+    "SiteContent": {
+      "title": "SiteContent",
+      "description": "Public website editable trilingual content.",
+      "type": "object",
+      "properties": {
+        "heroDescriptionAm": { "type": "string", "maxLength": 1000 },
+        "heroDescriptionEn": { "type": "string", "maxLength": 1000 },
+        "heroDescriptionAr": { "type": "string", "maxLength": 1000 },
+        "aboutAm": { "type": "string", "maxLength": 3000 },
+        "aboutEn": { "type": "string", "maxLength": 3000 },
+        "aboutAr": { "type": "string", "maxLength": 3000 },
+        "missionAm": { "type": "string", "maxLength": 1500 },
+        "missionEn": { "type": "string", "maxLength": 1500 },
+        "missionAr": { "type": "string", "maxLength": 1500 },
+        "visionAm": { "type": "string", "maxLength": 1500 },
+        "visionEn": { "type": "string", "maxLength": 1500 },
+        "visionAr": { "type": "string", "maxLength": 1500 },
+        "contactPhone": { "type": "string", "maxLength": 60 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactAddressAm": { "type": "string", "maxLength": 300 },
+        "contactAddressEn": { "type": "string", "maxLength": 300 },
+        "contactAddressAr": { "type": "string", "maxLength": 300 },
+        "mapLat": { "type": "number" },
+        "mapLng": { "type": "number" },
+        "showDeveloperCredit": { "type": "boolean" },
+        "announcements": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["heroDescriptionAm", "heroDescriptionEn", "heroDescriptionAr", "showDeveloperCredit", "updatedAt"]
+    },
+    "Program": {
+      "title": "Program",
+      "description": "Educational program displayed on the public website.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 64 },
+        "titleAm": { "type": "string", "maxLength": 160 },
+        "titleEn": { "type": "string", "maxLength": 160 },
+        "titleAr": { "type": "string", "maxLength": 160 },
+        "descriptionAm": { "type": "string", "maxLength": 1500 },
+        "descriptionEn": { "type": "string", "maxLength": 1500 },
+        "descriptionAr": { "type": "string", "maxLength": 1500 },
+        "scheduleNote": { "type": "string", "maxLength": 200 },
+        "isPublished": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "titleAm", "titleEn", "titleAr", "descriptionAm", "descriptionEn", "descriptionAr", "isPublished", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "BankAccount": {
+      "title": "BankAccount",
+      "description": "Masjid bank account with visibility controls.",
+      "type": "object",
+      "properties": {
+        "accountHolder": { "type": "string", "maxLength": 160 },
+        "bankName": { "type": "string", "maxLength": 160 },
+        "accountNumber": { "type": "string", "maxLength": 80 },
+        "currency": { "type": "string", "maxLength": 16 },
+        "branchInfo": { "type": "string", "maxLength": 160 },
+        "purposeAm": { "type": "string", "maxLength": 300 },
+        "purposeEn": { "type": "string", "maxLength": 300 },
+        "purposeAr": { "type": "string", "maxLength": 300 },
+        "isActive": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["accountHolder", "bankName", "accountNumber", "currency", "isActive", "isPublic", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ContributionRecord": {
+      "title": "ContributionRecord",
+      "description": "Verified financial contribution recorded by Admin.",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 16 },
+        "dateReceived": { "type": "string", "maxLength": 32 },
+        "purpose": { "type": "string", "maxLength": 200 },
+        "paymentMethod": { "type": "string", "maxLength": 64 },
+        "referenceNumber": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "verificationStatus": { "type": "string", "enum": ["reported_by_visitor", "verified_received"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["amount", "currency", "dateReceived", "purpose", "paymentMethod", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "PublicSuggestion": {
+      "title": "PublicSuggestion",
+      "description": "Public suggestion or feedback submission.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderContact": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["education", "activities", "website", "community", "other"] },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "in_progress", "addressed", "archived"] },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "message", "status", "createdAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Ustaz account record.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "specialization": { "type": "string", "maxLength": 160 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "isActive", "createdAt", "updatedAt"]
+    },
+    "Family": {
+      "title": "Family",
+      "description": "Parent or guardian family record.",
+      "type": "object",
+      "properties": {
+        "guardianName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "address": { "type": "string", "maxLength": 240 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["guardianName", "email", "isActive", "createdAt", "updatedAt"]
+    },
+    "ClassGroup": {
+      "title": "ClassGroup",
+      "description": "Masjid Qur'an class.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "programSlug": { "type": "string", "maxLength": 64 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "teacherEmail": { "type": "string", "maxLength": 160 },
+        "schedule": { "type": "string", "maxLength": 160 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "programSlug", "teacherId", "teacherName", "teacherEmail", "isActive", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student connected to family, Ustaz, and class.",
+      "type": "object",
+      "properties": {
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "dateOfBirth": { "type": "string", "maxLength": 32 },
+        "gender": { "type": "string", "maxLength": 24 },
+        "familyId": { "type": "string", "maxLength": 128 },
+        "familyName": { "type": "string", "maxLength": 120 },
+        "familyEmail": { "type": "string", "maxLength": 160 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "teacherEmail": { "type": "string", "maxLength": 160 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 120 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "portalEnabled": { "type": "boolean" },
+        "currentLevel": { "type": "string", "enum": ["beginner", "elementary", "intermediate", "advanced", "excellent"] },
+        "enrollmentDate": { "type": "string", "maxLength": 32 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentCode", "fullName", "familyId", "familyEmail", "teacherId", "teacherEmail", "classId", "portalEnabled", "currentLevel", "enrollmentDate", "isActive", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Single student attendance entry per class session date.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 120 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherEmail": { "type": "string", "maxLength": 160 },
+        "familyEmail": { "type": "string", "maxLength": 160 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["present", "absent", "late", "excused"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "classId", "teacherId", "teacherEmail", "familyEmail", "date", "status", "createdAt", "updatedAt"]
+    },
+    "QuranLesson": {
+      "title": "QuranLesson",
+      "description": "Qur'an lesson record with Surah and verified Ayah range.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "teacherEmail": { "type": "string", "maxLength": 160 },
+        "familyEmail": { "type": "string", "maxLength": 160 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 32 },
+        "surahNumber": { "type": "number" },
+        "surahName": { "type": "string", "maxLength": 100 },
+        "startAyah": { "type": "number" },
+        "endAyah": { "type": "number" },
+        "additionalSurahNote": { "type": "string", "maxLength": 200 },
+        "lessonType": { "type": "string", "enum": ["hifz", "murajaah", "tilawah"] },
+        "evaluation": { "type": "string", "maxLength": 16 },
+        "comments": { "type": "string", "maxLength": 1000 },
+        "tajweedNotes": { "type": "string", "maxLength": 500 },
+        "revisionStatus": { "type": "string", "enum": ["needs_revision", "satisfactory", "strong"] },
+        "nextTarget": { "type": "string", "maxLength": 200 },
+        "memorizationConfirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "teacherId", "teacherEmail", "familyEmail", "date", "surahNumber", "surahName", "startAyah", "endAyah", "lessonType", "memorizationConfirmed", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Student assessment with Ustaz approval gate before Family/Student visibility.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherEmail": { "type": "string", "maxLength": 160 },
+        "familyEmail": { "type": "string", "maxLength": 160 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "periodType": { "type": "string", "enum": ["daily", "weekly", "monthly", "semester"] },
+        "semesterName": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 32 },
+        "scores": { "type": "object" },
+        "calculatedScore": { "type": "number" },
+        "calculatedLetter": { "type": "string", "maxLength": 8 },
+        "finalLetter": { "type": "string", "maxLength": 8 },
+        "isApproved": { "type": "boolean" },
+        "approvedLevel": { "type": "string", "enum": ["beginner", "elementary", "intermediate", "advanced", "excellent"] },
+        "levelApproved": { "type": "boolean" },
+        "teacherComments": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "classId", "teacherId", "teacherEmail", "familyEmail", "periodType", "date", "calculatedScore", "calculatedLetter", "isApproved", "createdAt", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Teacher-approved learning milestone or certificate.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherEmail": { "type": "string", "maxLength": 160 },
+        "familyEmail": { "type": "string", "maxLength": 160 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["surah", "juz", "memorization", "attendance", "tajweed", "milestone"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 500 },
+        "date": { "type": "string", "maxLength": 32 },
+        "isApproved": { "type": "boolean" },
+        "certificateIssued": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "teacherId", "teacherEmail", "familyEmail", "category", "title", "date", "isApproved", "certificateIssued", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Private communication between Ustaz, Family, Student, and Admin.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderEmail": { "type": "string", "maxLength": 160 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["admin", "ustaz", "family", "student"] },
+        "recipientType": { "type": "string", "enum": ["family", "student", "class", "ustaz"] },
+        "familyEmail": { "type": "string", "maxLength": 160 },
+        "studentEmail": { "type": "string", "maxLength": 160 },
+        "teacherEmail": { "type": "string", "maxLength": 160 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderEmail", "senderName", "senderRole", "recipientType", "subject", "body", "isRead", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Role-scoped in-app notification.",
+      "type": "object",
+      "properties": {
+        "recipientEmail": { "type": "string", "maxLength": 160 },
+        "type": { "type": "string", "enum": ["absence", "lesson", "grade", "message", "announcement", "report", "account"] },
+        "titleAm": { "type": "string", "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "titleAr": { "type": "string", "maxLength": 200 },
+        "bodyAm": { "type": "string", "maxLength": 500 },
+        "bodyEn": { "type": "string", "maxLength": 500 },
+        "bodyAr": { "type": "string", "maxLength": 500 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientEmail", "type", "titleAm", "titleEn", "titleAr", "isRead", "createdAt"]
+    },
+    "InstitutionSettings": {
+      "title": "InstitutionSettings",
+      "description": "Configurable grade weights and portal flags.",
+      "type": "object",
+      "properties": {
+        "weights": { "type": "object" },
+        "showClassAverageToFamilies": { "type": "boolean" },
+        "enableStudentMessaging": { "type": "boolean" },
+        "activeSemester": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["weights", "showClassAverageToFamilies", "enableStudentMessaging", "activeSemester", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative and financial audit record.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["people", "finance", "academic", "content", "settings"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "category", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User accounts and roles keyed by Firebase UID."
+    },
+    "/emailDirectory/{email}": {
+      "schema": { "$ref": "#/entities/EmailDirectoryEntry" },
+      "description": "Admin-assigned role lookup keyed by lowercase email."
+    },
+    "/siteContent/{docId}": {
+      "schema": { "$ref": "#/entities/SiteContent" },
+      "description": "Public website editable trilingual content."
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/Program" },
+      "description": "Masjid Qur'an and educational programs."
+    },
+    "/bankAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/BankAccount" },
+      "description": "Masjid bank accounts."
+    },
+    "/contributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/ContributionRecord" },
+      "description": "Verified financial contribution records."
+    },
+    "/contributionClaims/{claimId}": {
+      "schema": { "$ref": "#/entities/ContributionRecord" },
+      "description": "Visitor-reported contribution notifications pending Admin verification."
+    },
+    "/publicSuggestions/{suggestionId}": {
+      "schema": { "$ref": "#/entities/PublicSuggestion" },
+      "description": "Public suggestions and feedback."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Ustaz profiles."
+    },
+    "/families/{familyId}": {
+      "schema": { "$ref": "#/entities/Family" },
+      "description": "Parent and guardian profiles."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassGroup" },
+      "description": "Classes assigned to teachers."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Enrolled students linked to family, Ustaz, and class."
+    },
+    "/attendanceRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Student attendance records."
+    },
+    "/quranLessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/QuranLesson" },
+      "description": "Qur'an lesson logs."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Evaluations and approved grades."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Approved student milestones and certificates."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Private messages."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app notifications."
+    },
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/InstitutionSettings" },
+      "description": "Academic and portal settings."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit logs."
+    }
+  }
+}

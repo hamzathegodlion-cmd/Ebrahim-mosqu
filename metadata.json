@@ -1,0 +1,6 @@
+{
+  "name": "Ibrahim Masjid",
+  "description": "Islamic center, Qur'an education, and connected management platform for Ibrahim Masjid.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
