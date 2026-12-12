@@ -24,7 +24,19 @@ export function LoginPage({ onNavigate }: LoginPageProps) {
     try {
       await signInWithGoogle();
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.errorOccurred);
+      const code = (err as { code?: string } | null)?.code ?? '';
+      const message = err instanceof Error ? err.message : t.common.errorOccurred;
+      const isUnauthorizedDomain =
+        code === 'auth/unauthorized-domain' || /unauthorized-domain/i.test(message);
+      if (isUnauthorizedDomain) {
+        setError(
+          `This domain (${window.location.hostname}) is not in Firebase's Authorized Domains. ` +
+            'Add it in Firebase Console → Authentication → Settings → Authorized domains → Add domain. ' +
+            'Sign-in errors like "auth/unauthorized-domain" go away only after the domain is authorized.'
+        );
+      } else {
+        setError(message);
+      }
     } finally {
       setSigningIn(false);
     }
