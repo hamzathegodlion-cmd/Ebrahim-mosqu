@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { collection, onSnapshot } from 'firebase/firestore';
 import {
   LayoutDashboard,
@@ -24,7 +24,6 @@ import {
   addVerifiedContribution,
   deleteProgram,
   fetchAuditLogs,
-  hasZeroResetMarker,
   resetAllDataToZero,
   saveBankAccount,
   saveClassGroup,
@@ -79,7 +78,6 @@ export function AdminDashboard() {
   const [errorMsg, setErrorMsg] = useState('');
   const [saving, setSaving] = useState(false);
   const [confirmZeroReset, setConfirmZeroReset] = useState(false);
-  const autoZeroCheckedRef = useRef(false);
 
   // Collections state
   const [teachers, setTeachers] = useState<TeacherProfile[]>([]);
@@ -421,9 +419,9 @@ export function AdminDashboard() {
     });
   };
 
-  const handleResetAllToZero = async (markerId?: string) => {
+  const handleResetAllToZero = async () => {
     await runSafe(async () => {
-      await resetAllDataToZero(markerId);
+      await resetAllDataToZero();
       resetAllDraftForms();
       setConfirmZeroReset(false);
       if (activeTab === 'finance') {
@@ -433,23 +431,6 @@ export function AdminDashboard() {
       flash(t.common.resetAllDataSuccess);
     });
   };
-
-  useEffect(() => {
-    if (autoZeroCheckedRef.current) return;
-    if (userAccount?.role !== 'admin' || !userAccount?.isActive) return;
-    autoZeroCheckedRef.current = true;
-    const markerId = 'reset_zero_2026_12_06';
-    void hasZeroResetMarker(markerId)
-      .then((alreadyReset) => {
-        if (!alreadyReset) {
-          return handleResetAllToZero(markerId);
-        }
-        return undefined;
-      })
-      .catch((err) => {
-        console.warn('Zero reset marker check notice:', err);
-      });
-  }, [userAccount?.role, userAccount?.isActive]);
 
   const resetTeacherForm = () => {
     setEditingTeacherId(null);

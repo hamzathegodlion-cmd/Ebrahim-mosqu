@@ -20,7 +20,9 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
     function authEmail() {
-      return request.auth.token.email;
+      // Emails are stored lowercase across the app — normalize the token claim
+      // so comparisons and emailDirectory/{email} lookups are case-insensitive.
+      return request.auth.token.email.lower();
     }
     function isValidId(id) {
       return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');

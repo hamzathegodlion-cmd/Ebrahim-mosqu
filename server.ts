@@ -1,8 +1,7 @@
 import express from 'express';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import dotenv from 'dotenv';
-import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { initializeApp as initializeAdminApp, getApps } from 'firebase-admin/app';
 import { getAuth as getAdminAuth } from 'firebase-admin/auth';
@@ -36,8 +35,17 @@ function getGenAIClient(): GoogleGenAI | null {
 
 // Simple in-memory sliding window rate limiter
 const rateBuckets = new Map<string, number[]>();
+const MAX_RATE_BUCKETS = 5000;
 function checkRateLimit(key: string, maxRequests: number, windowMs: number): boolean {
   const now = Date.now();
+  // Opportunistically sweep stale keys so the map cannot grow without bound.
+  if (rateBuckets.size > MAX_RATE_BUCKETS) {
+    for (const [k, ts] of rateBuckets) {
+      const fresh = ts.filter((t) => now - t < windowMs);
+      if (fresh.length === 0) rateBuckets.delete(k);
+      else rateBuckets.set(k, fresh);
+    }
+  }
   const timestamps = (rateBuckets.get(key) || []).filter((t) => now - t < windowMs);
   if (timestamps.length >= maxRequests) {
     rateBuckets.set(key, timestamps);
@@ -113,8 +121,15 @@ const suggestionCheckSchema = z.object({
   messageLength: z.number().int().min(1).max(2500),
 });
 
-async function startServer() {
+// Builds the Express app without binding a port — used both by the local
+// launcher below and by the Vercel serverless function in `api/index.ts`.
+export async function createApp(): Promise<express.Express> {
   const app = express();
+  // Behind a reverse proxy (Arena preview / Cloud Run / Vercel), trust the
+  // forwarded IP/origin headers so rate limiting and auth checks see real
+  // client details.
+  app.set('trust proxy', 1);
+  app.disable('x-powered-by');
   app.use(express.json({ limit: '256kb' }));
 
   // Public suggestion anti-spam check (honeypot + rate limit)
@@ -282,27 +297,84 @@ Keep the tone encouraging, respectful, and specific to Qur'an learning.`,
     }
   });
 
-  if (process.env.NODE_ENV !== 'production') {
+  // Unknown API routes return a clean JSON 404 (not the SPA HTML).
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Not found.' });
+  });
+
+  const isServerless = Boolean(process.env.VERCEL);
+  if (process.env.NODE_ENV !== 'production' && !isServerless) {
+    // Vite dev server (kept out of production/serverless bundles).
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
+  } else if (!isServerless) {
+    // Local production: serve the built SPA from dist/.
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
+  // On Vercel (isServerless) the static SPA is served by Vercel's own static
+  // hosting layer; this function only handles /api.
 
-  const PORT = 3000;
+  // Catch-all: anything left over returns a clean JSON 404.
+  app.use((_req, res) => {
+    res.status(404).json({ error: 'Not found.' });
+  });
+
+  // Centralized error handler — always answer with JSON, never a stack trace.
+  app.use(
+    (err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+      const status =
+        typeof (err as { status?: unknown })?.status === 'number'
+          ? (err as { status: number }).status
+          : 500;
+      // Malformed JSON bodies from express.json should surface as 400, not 500.
+      const isBadBody =
+        status === 400 ||
+        (typeof (err as { type?: unknown })?.type === 'string' &&
+          (err as { type: string }).type.startsWith('entity.'));
+      if (res.headersSent) return;
+      if (isBadBody) {
+        res.status(400).json({ error: 'Invalid request body.' });
+        return;
+      }
+      console.error('Unhandled server error:', err);
+      res.status(500).json({ error: 'Internal server error.' });
+    }
+  );
+
+  return app;
+}
+
+// CLI entrypoint — only run when this file is invoked directly
+// (not when imported by the Vercel serverless function in api/index.ts)
+async function startServer() {
+  const app = await createApp();
+  const PORT = Number(process.env.PORT) || 3000;
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Ibrahim Masjid server running on http://localhost:${PORT}`);
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+const isMain = (() => {
+  try {
+    return Boolean(
+      process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+    );
+  } catch {
+    return false;
+  }
+})();
+
+if (isMain) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}

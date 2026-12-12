@@ -3,7 +3,6 @@ import {
   collection,
   deleteDoc,
   doc,
-  getDoc,
   getDocs,
   orderBy,
   query,
@@ -68,7 +67,7 @@ export async function logAudit(params: {
   try {
     await addDoc(collection(db, path), {
       actorUid: user.uid,
-      actorEmail: user.email,
+      actorEmail: user.email.toLowerCase(),
       action: params.action,
       category: params.category,
       ...(params.targetId ? { targetId: params.targetId } : {}),
@@ -1067,15 +1066,6 @@ export function sortProgramsByOrder(list: ProgramItem[]): ProgramItem[] {
   return [...list].sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
-export async function hasZeroResetMarker(markerId: string): Promise<boolean> {
-  try {
-    const snap = await getDoc(doc(db, 'auditLogs', markerId));
-    return snap.exists();
-  } catch (err) {
-    handleFirestoreError(err, OperationType.GET, `auditLogs/${markerId}`);
-  }
-}
-
 const DELETABLE_COLLECTIONS = [
   'students',
   'teachers',
@@ -1095,18 +1085,13 @@ const DELETABLE_COLLECTIONS = [
   'emailDirectory',
 ] as const;
 
-export async function resetAllDataToZero(markerId?: string): Promise<void> {
+export async function resetAllDataToZero(): Promise<void> {
   const user = auth.currentUser;
   if (!user || !user.email) {
     throw new Error('Admin authentication required.');
   }
 
   try {
-    if (markerId) {
-      const markerSnap = await getDoc(doc(db, 'auditLogs', markerId));
-      if (markerSnap.exists()) return;
-    }
-
     const refsToDelete: DocumentReference[] = [];
 
     for (const colName of DELETABLE_COLLECTIONS) {
@@ -1144,23 +1129,11 @@ export async function resetAllDataToZero(markerId?: string): Promise<void> {
     });
     await resetBatch.commit();
 
-    if (markerId) {
-      await setDoc(doc(db, 'auditLogs', markerId), {
-        actorUid: user.uid,
-        actorEmail: user.email,
-        action: 'RESET_ALL_DATA_ZERO',
-        category: 'settings',
-        targetId: markerId,
-        summary: `Reset all application data to zero (${refsToDelete.length} records cleared).`,
-        createdAt: serverTimestamp(),
-      });
-    } else {
-      await logAudit({
-        action: 'RESET_ALL_DATA_ZERO',
-        category: 'settings',
-        summary: `Admin reset all application data to zero (${refsToDelete.length} records cleared).`,
-      });
-    }
+    await logAudit({
+      action: 'RESET_ALL_DATA_ZERO',
+      category: 'settings',
+      summary: `Admin reset all application data to zero (${refsToDelete.length} records cleared).`,
+    });
   } catch (err) {
     handleFirestoreError(err, OperationType.DELETE, 'resetAllDataToZero');
   }

@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import {
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   type User as FirebaseUser,
 } from 'firebase/auth';
@@ -165,6 +166,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
 
       setAuthLoading(true);
+      // All stored emails are normalized to lowercase for consistent DB queries.
       const email = user.email.toLowerCase();
       try {
         const userRef = doc(db, 'users', user.uid);
@@ -260,6 +262,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           }
         }
       } catch (err) {
+        // Another subscription mount (or tab) may have created the account in the
+        // meantime — if the doc now exists, load it instead of wiping the account.
+        try {
+          const snap = await getDoc(doc(db, 'users', user.uid));
+          if (snap.exists()) {
+            const existing = snap.data() as UserAccount;
+            setUserAccount(existing);
+            return;
+          }
+        } catch {
+          // fall through to the error path
+        }
         console.error('Auth account resolution error:', err);
         setUserAccount(null);
       } finally {
@@ -312,7 +326,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signInWithGoogle = async () => {
-    await signInWithPopup(auth, googleProvider);
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      const code = (err as { code?: string } | null)?.code ?? '';
+      // Popup blocked/unsupported (e.g. sandboxed iframes, mobile browsers):
+      // fall back to a full-page redirect sign-in so registration still works.
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment' ||
+        code === 'auth/argument-error' ||
+        code === 'auth/cancelled-popup-request'
+      ) {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
+      // User deliberately closed the popup — surface a friendly message.
+      if (code === 'auth/popup-closed-by-user') {
+        throw new Error('Sign-in was cancelled. Please try again.');
+      }
+      throw err;
+    }
   };
 
   const logout = async () => {
