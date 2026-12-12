@@ -36,8 +36,8 @@ import type {
 } from '../types/domain';
 import { DEFAULT_SETTINGS, DEFAULT_SITE_CONTENT } from '../data/defaultContent';
 import { LANGUAGE_META, TRANSLATIONS, type Translations } from '../i18n/translations';
+import { BOOTSTRAP_ADMIN_EMAIL } from '../lib/admin';
 
-const BOOTSTRAP_ADMIN_EMAIL = 'ng5669623@gmail.com';
 const STORAGE_LANG_KEY = 'ibrahim_masjid_lang';
 
 interface AppContextValue {

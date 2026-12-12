@@ -46,6 +46,7 @@ import {
   scoreToLetterGrade,
 } from '../utils/academic';
 import { DEFAULT_PROGRAMS, DEFAULT_SETTINGS, DEFAULT_SITE_CONTENT } from '../data/defaultContent';
+import { BOOTSTRAP_ADMIN_EMAIL } from './admin';
 
 function cleanId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -1102,7 +1103,7 @@ export async function resetAllDataToZero(): Promise<void> {
     const usersSnap = await getDocs(collection(db, 'users'));
     usersSnap.docs.forEach((d) => {
       const docEmail = String(d.data().email || '').trim().toLowerCase();
-      if (d.id !== user.uid && docEmail !== 'ng5669623@gmail.com') {
+      if (d.id !== user.uid && docEmail !== BOOTSTRAP_ADMIN_EMAIL) {
         refsToDelete.push(d.ref);
       }
     });

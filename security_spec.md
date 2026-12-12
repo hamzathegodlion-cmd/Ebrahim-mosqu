@@ -2,6 +2,7 @@
 
 ## 1. Data Invariants
 1. **No Self-Assigned Roles**: A user cannot assign themselves `'admin'`, `'ustaz'`, `'family'`, or `'student'` when creating or updating `users/{uid}`. Only the bootstrapped admin email (with `email_verified == true`) or a matching Admin-created `emailDirectory/{email}` entry grants a non-guest role.
+   - **Bootstrap admin (email)**: `ng5669623@gmail.com` — granted the `admin` role on first sign-in (`isBootstrappedAdmin()` in `firestore.rules`). This email is intentionally the single hardcoded bootstrap admin and is shared by `src/lib/admin.ts` (`BOOTSTRAP_ADMIN_EMAIL`), the auth flow in `src/contexts/AppContext.tsx`, the reset logic in `src/lib/firestoreService.ts`, and `firestore.rules` itself.
 2. **Email Verification Gate**: All authenticated privileged reads/writes require `request.auth.token.email_verified == true`.
 3. **Strict Teacher Scoping**: An Ustaz can only read/write students, attendance, lessons, assessments, and achievements where `teacherEmail == request.auth.token.email`.
 4. **Strict Family Scoping**: A Family account can only read students, attendance, lessons, approved assessments, approved achievements, and messages linked to `familyEmail == request.auth.token.email`.
