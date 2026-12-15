@@ -3,13 +3,13 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   orderBy,
   query,
   serverTimestamp,
   setDoc,
   updateDoc,
-  where,
   writeBatch,
   type DocumentReference,
 } from 'firebase/firestore';
@@ -556,16 +556,13 @@ export async function markStudentAttendance(params: {
   const id = attendanceDocId(params.student.id, params.date, params.student.classId);
   const path = `attendanceRecords/${id}`;
   try {
-    const existingSnap = await getDocs(
-      query(
-        collection(db, 'attendanceRecords'),
-        where('studentId', '==', params.student.id),
-        where('date', '==', params.date),
-        where('classId', '==', params.student.classId)
-      )
-    );
+    // Attendance doc IDs are deterministic (studentId_date_classId), so the
+    // exact target doc id is known up front. Use a point read instead of a
+    // collection list — a list query without a teacherEmail constraint would
+    // be rejected by the security rules even though this record is in scope.
     const ref = doc(db, 'attendanceRecords', id);
-    if (!existingSnap.empty) {
+    const existingSnap = await getDoc(ref);
+    if (existingSnap.exists()) {
       await updateDoc(ref, {
         status: params.status,
         notes: params.notes || '',
