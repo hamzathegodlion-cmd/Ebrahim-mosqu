@@ -590,6 +590,7 @@ export function UstazDashboard() {
                                   student: stu,
                                   date: attDate,
                                   status: st,
+                                  existing: !!existingRec,
                                 });
                                 flash(t.common.savedSuccess);
                               })

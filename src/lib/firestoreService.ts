@@ -3,7 +3,6 @@ import {
   collection,
   deleteDoc,
   doc,
-  getDoc,
   getDocs,
   orderBy,
   query,
@@ -552,17 +551,18 @@ export async function markStudentAttendance(params: {
   date: string;
   status: AttendanceStatus;
   notes?: string;
+  existing?: boolean;
 }): Promise<void> {
   const id = attendanceDocId(params.student.id, params.date, params.student.classId);
   const path = `attendanceRecords/${id}`;
   try {
-    // Attendance doc IDs are deterministic (studentId_date_classId), so the
-    // exact target doc id is known up front. Use a point read instead of a
-    // collection list — a list query without a teacherEmail constraint would
-    // be rejected by the security rules even though this record is in scope.
+    // Attendance doc IDs are deterministic (studentId_date_classId) and the
+    // ustaz dashboard already knows whether this record exists, so take the
+    // existence state from the caller instead of probing Firestore — a probe
+    // read would require a teacherEmail-scoped list query, which the rules
+    // reject for a record the caller can already see.
     const ref = doc(db, 'attendanceRecords', id);
-    const existingSnap = await getDoc(ref);
-    if (existingSnap.exists()) {
+    if (params.existing) {
       await updateDoc(ref, {
         status: params.status,
         notes: params.notes || '',
